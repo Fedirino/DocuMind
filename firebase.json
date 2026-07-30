@@ -1,0 +1,36 @@
+{
+  "hosting": {
+    "public": "frontend",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      "**/.*"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ],
+    "headers": [
+      {
+        "source": "/service-worker.js",
+        "headers": [
+          {"key": "Cache-Control", "value": "no-cache, no-store, must-revalidate"}
+        ]
+      },
+      {
+        "source": "**/*.html",
+        "headers": [
+          {"key": "Cache-Control", "value": "no-cache"}
+        ]
+      },
+      {
+        "source": "**/*.json",
+        "headers": [
+          {"key": "Cache-Control", "value": "no-cache"}
+        ]
+      }
+    ]
+  }
+}
